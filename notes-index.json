@@ -89,7 +89,7 @@
   },
   {
     "title": "Rapid Idea &rarr; Production AI Execution",
-    "description": "Builder-Executor operating playbook for turning ambiguous ideas into fast, maintainable production AI systems without over-engineering.",
+    "description": "Concrete end-to-end Builder-Executor manual: from problem economics and data reality checks to structured LLM pipelines, golden evals, failure-mode engineering, and shadow-to-autonomy rollout.",
     "date": "2026-12-13",
     "tags": [
       "ai-execution",

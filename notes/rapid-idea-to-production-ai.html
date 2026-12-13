@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rapid Idea &rarr; Production AI Execution</title>
-  <meta name="description" content="Builder-Executor operating playbook for turning ambiguous ideas into fast, maintainable production AI systems without over-engineering." />
+  <meta name="description" content="Concrete end-to-end Builder-Executor manual: from problem economics and data reality checks to structured LLM pipelines, golden evals, failure-mode engineering, and shadow-to-autonomy rollout." />
   <meta name="date" content="2026-12-13" />
   <meta name="tags" content="ai-execution, production-ai, architecture, builder, shipping, evals" />
   <link rel="stylesheet" href="../assets/style.css" />
@@ -25,128 +25,239 @@
       <h1>Rapid Idea &rarr; Production AI Execution</h1>
 
       <p>
-        The Builder-Executor playbook for turning an ambiguous business problem into a live,
-        measurable production AI system fast—without Ivory Tower over-engineering or slow ceremony.
+        Most AI initiatives fail in one of two ways: they stay stuck as impressive 3-prompt toy demos
+        that break on real messy data, or they get over-engineered into fragile multi-agent
+        microservices that burn months and budget before touching a real user. This manual defines
+        one cohesive 14-to-30 day pipeline to take an idea from raw business pain to a hardened,
+        cost-capped production system.
       </p>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Feasibility</div>
-          <div class="kpi-value">48 Hours</div>
-          <div class="kpi-sub">Validate problem, error cost &amp; data access</div>
+          <div class="kpi-label">Days 1–2</div>
+          <div class="kpi-value">4 Numbers</div>
+          <div class="kpi-sub">Unit cost, error cost, latency, 50 real samples</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">First Slice</div>
-          <div class="kpi-value">Days 3–5</div>
-          <div class="kpi-sub">Real data end-to-end, no toy demos</div>
+          <div class="kpi-label">Days 3–5</div>
+          <div class="kpi-value">Vertical Slice</div>
+          <div class="kpi-sub">Simplest tier wired end-to-end on real data</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Design Rule</div>
-          <div class="kpi-value">Least Power</div>
-          <div class="kpi-sub">Simplest tier that passes golden evals</div>
+          <div class="kpi-label">Days 6–10</div>
+          <div class="kpi-value">Golden Evals</div>
+          <div class="kpi-sub">30–50 real cases + failure-mode guardrails</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Decision Gate</div>
-          <div class="kpi-value">14 / 30 Days</div>
-          <div class="kpi-sub">Scale, simplify, or kill fast</div>
+          <div class="kpi-label">Days 11–14</div>
+          <div class="kpi-value">Shadow &rarr; HITL</div>
+          <div class="kpi-sub">Never flip 100% autonomous on Day 1</div>
         </div>
       </div>
 
       <pre class="mermaid">
 graph TD
-  A[1. 48-Hour Problem &amp; Economics Check<br/>Metric, false-positive cost, 3 Anti-Goals] --> B[2. Thin Vertical Slice: Days 3–5<br/>Real inputs &rarr; real output, simplest stack]
-  B --> C[3. Golden Evals &amp; Guardrails: Week 1–2<br/>20–50 edge cases, token caps, read-only default]
-  C --> D[4. Capped Production Rollout<br/>One real workflow, full logging &amp; fallback]
-  D --> E[5. 14/30-Day Feedback Gate<br/>Scale, pivot, or kill fast]
-  E --> A
+  S1["Stage 1 (Days 1–2): Problem, Economics &amp; Data Audit<br/>4 numbers + 50 real samples + 3 Anti-Goals"] --> S2["Stage 2 (Days 3–5): Simplest Architecture &amp; Thin Slice<br/>Deterministic &rarr; Structured JSON &rarr; Hybrid RAG &rarr; Fixed DAG"]
+  S2 --> S3["Stage 3 (Days 6–10): Golden Evals &amp; Failure Hardening<br/>30–50 edge cases, schema validation, cost/latency caps"]
+  S3 --> S4["Stage 4 (Days 11–14): Controlled Rollout &amp; Telemetry<br/>Shadow Mode &rarr; Draft-and-Approve HITL &rarr; Scoped Autonomy"]
+  S4 --> S5["Stage 5 (Day 14 &amp; Day 30): Go / Pivot / Kill Gate<br/>Scale proven ROI, simplify, or kill zombie POCs fast"]
       </pre>
 
-      <h2>1. Before Code: Problem, Economics &amp; Rule of Least Power</h2>
-      <ul>
-        <li><strong>Single Business Metric:</strong> Name the exact number this build moves (e.g., ticket resolution cost from $11.50 to $1.15, or hours saved per week).</li>
-        <li><strong>Cost of a False Positive:</strong> If a wrong answer costs $5, an 80% accurate model with a quick human check is viable. If it costs $50,000, never let an LLM act autonomously.</li>
-        <li><strong>3 Phase-1 Anti-Goals:</strong> Write down the three things this system will explicitly <em>not</em> do in Phase 1 (e.g., no ERP write-backs, no handwritten scans, no open-ended chat).</li>
-      </ul>
+      <h2>Stage 1 (Days 1–2): Problem Economics &amp; Data Reality Check</h2>
+      <p>
+        Before writing a single prompt or picking a model, lock down <strong>four numbers</strong>
+        and verify you actually have real data:
+      </p>
+      <ol>
+        <li>
+          <strong>Current Unit Cost &amp; Time:</strong> What does one manual execution cost today?
+          <em>(Example: triaging and resolving one support/invoice exception takes 12 minutes and
+          costs $11.50 in blended labor.)</em>
+        </li>
+        <li>
+          <strong>False Positive vs. False Negative Cost:</strong> Separate low-risk tasks from
+          high-liability actions. If misrouting a tag costs $0.10, automate it end-to-end. If issuing
+          an incorrect refund over $250 costs $5,000, the AI must only <em>draft</em> for human
+          approval.
+        </li>
+        <li>
+          <strong>Volume &amp; Latency Budget:</strong> 2,000 invoices/day = async batch queue (cheap,
+          retryable, zero streaming needed). Live user chat = &lt; 2s time-to-first-token.
+        </li>
+        <li>
+          <strong>The 50-Sample Data Audit:</strong> Pull 50 real historical inputs and their messy
+          ground-truth outputs <em>on Day 1</em>. If the data is locked in silos, unlabelled, or
+          missing, solving data access is your real Phase 1—not building an LLM pipeline.
+        </li>
+      </ol>
 
-      <h3>Architecture Escalation Ladder (Rule of Least Power)</h3>
-      <p>Start at the simplest tier. Only climb the ladder when golden evals prove the simpler tier cannot hit the target:</p>
+      <div class="callout callout-info">
+        <div class="callout-title">Lock 3 Phase-1 Anti-Goals Before Coding</div>
+        Write down three explicit boundaries: e.g., <em>(1) No direct ERP/DB writes without human
+        click, (2) No handwritten/low-DPI scans, (3) No open-ended general chat outside verified
+        docs.</em>
+      </div>
+
+      <h2>Stage 2 (Days 3–5): Simplest Architecture &amp; Thin Vertical Slice</h2>
+      <p>
+        Follow the <strong>Rule of Least Power</strong>: start at the lowest tier that can solve the
+        problem, wire it end-to-end on real data in 48–72 hours using your team's existing stack
+        (e.g., Python/FastAPI + Postgres), and only climb the ladder when evals prove a simpler tier
+        cannot hit the bar.
+      </p>
+
       <table>
         <thead>
           <tr>
             <th>Tier</th>
-            <th>When to Use</th>
-            <th>Speed &amp; Cost Profile</th>
+            <th>Concrete Stack</th>
+            <th>Best Fit</th>
+            <th>Why Start / Stop Here</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Deterministic SQL / Regex / Rules</strong></td>
-            <td>Structured data, clear business rules, exact matching</td>
-            <td>Fastest, pennies/month, 100% predictable</td>
+            <td><strong>1. Deterministic Code</strong></td>
+            <td>SQL, regex, state rules, exact lookup</td>
+            <td>Validation, routing, formatting, known rules</td>
+            <td>Pennies/month, 0ms hallucination risk—always handle deterministic work outside the LLM</td>
           </tr>
           <tr>
-            <td><strong>2. Single Prompt + Strict JSON Schema</strong></td>
-            <td>Classification, extraction, summarization, drafting</td>
-            <td>Ships in days; easy to test &amp; cap</td>
+            <td><strong>2. Structured Single Call</strong></td>
+            <td>Prompt + few-shot + strict <code>Pydantic</code>/<code>Zod</code> JSON schema</td>
+            <td>Classification, extraction, triage, structured drafting</td>
+            <td>Covers ~80% of business AI use cases; ships in days and is trivial to test</td>
           </tr>
           <tr>
-            <td><strong>3. Hybrid Search / RAG</strong></td>
-            <td>Needs grounded answers from changing internal docs</td>
-            <td>Moderate complexity; requires chunking &amp; citation checks</td>
+            <td><strong>3. Grounded Hybrid RAG</strong></td>
+            <td>BM25 keyword + vector search (e.g., <code>pgvector</code>) + metadata filters</td>
+            <td>Q&amp;A or decisions grounded in changing internal docs</td>
+            <td>Require exact source chunk IDs; skip dedicated vector DBs until Postgres bottlenecks</td>
           </tr>
           <tr>
-            <td><strong>4. Multi-Step Workflow / Agents</strong></td>
-            <td>Only when Tiers 1–3 fail evals on multi-tool reasoning</td>
-            <td>Highest latency, cost &amp; failure surface—avoid unless required</td>
+            <td><strong>4. Code-Driven Workflow</strong></td>
+            <td>Explicit DAG (<code>Step A &rarr; Validate &rarr; Step B</code>) in code</td>
+            <td>Multi-step tasks needing tool calls or retries</td>
+            <td>Prefer deterministic code loops over open-ended autonomous agent swarms</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>2. The Thin Vertical Slice (Days 3–5)</h2>
-      <ul>
-        <li><strong>Real Data From Day 1:</strong> Skip synthetic toy examples. Pull 20–50 messy, real production records immediately so edge cases surface early.</li>
-        <li><strong>Ugly UI or CLI/API First:</strong> Prove the core input &rarr; transformation &rarr; output loop before polishing frontend chrome or building dashboards.</li>
-        <li><strong>3 AM Maintainability Rule:</strong> Build with the stack your team can confidently debug at 3:00 AM—avoid premature microservices, custom fine-tuning, or esoteric frameworks.</li>
-      </ul>
+      <div class="callout callout-warn">
+        <div class="callout-title">The 3 AM Maintainability Rule</div>
+        Never introduce fine-tuning, custom orchestration frameworks, or exotic languages in Phase 1.
+        Use the language, database, and managed API your team can confidently debug at 3:00 AM.
+      </div>
 
-      <h2>3. The 5 Production Non-Negotiables (Without Bloat)</h2>
+      <h2>Stage 3 (Days 6–10): Golden Evals &amp; Failure-Mode Hardening</h2>
+      <p>
+        "Looks good on 3 prompts" always breaks in production. Build a <strong>Golden Eval Set</strong>
+        from your 50 real samples: <strong>60% standard cases</strong>, <strong>25% ugly edge
+        cases</strong> (missing fields, weird formatting), and <strong>15% adversarial / out-of-scope
+        inputs</strong>. Run this suite automatically before every prompt or model change.
+      </p>
+
       <table>
         <thead>
           <tr>
-            <th>Non-Negotiable</th>
-            <th>Minimum Viable Implementation</th>
+            <th>Eval Metric</th>
+            <th>What It Measures</th>
+            <th>Production Target</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Golden Eval Set</strong></td>
-            <td>20–50 real test cases (normal + ugly edge cases) run automatically before every prompt or code change.</td>
+            <td><strong>Schema Validity</strong></td>
+            <td>Output parses cleanly into <code>Pydantic</code>/<code>Zod</code> with valid enum/IDs</td>
+            <td>100% (with max 1–2 auto-retries)</td>
           </tr>
           <tr>
-            <td><strong>2. Hard Cost &amp; Latency Caps</strong></td>
-            <td>Max tokens per request, daily/monthly spend ceilings, response caching, and timeout circuit-breakers.</td>
+            <td><strong>Retrieval Recall@K</strong></td>
+            <td><em>(RAG)</em> Right source doc lands in top-5 retrieved chunks</td>
+            <td>&ge; 90% before tuning prompts</td>
           </tr>
           <tr>
-            <td><strong>3. Blast-Radius Containment</strong></td>
-            <td>Read-only permissions by default; draft-and-approve or human sign-off for any state-changing or financial action.</td>
+            <td><strong>Groundedness</strong></td>
+            <td>Every claim/number traces directly to retrieved context (no invention)</td>
+            <td>Zero unverified policy/price claims</td>
           </tr>
           <tr>
-            <td><strong>4. Observability</strong></td>
-            <td>Log every input, output, latency, token cost, and user override so failures are traceable in seconds.</td>
+            <td><strong>Task Pass Rate</strong></td>
+            <td>End-to-end correctness vs. human ground truth on golden set</td>
+            <td>Meets business ROI &amp; error-cost bar</td>
           </tr>
           <tr>
-            <td><strong>5. Graceful Fallback</strong></td>
-            <td>Explicitly say <em>"I don't have verified data for this"</em> or route to deterministic/human fallback when confidence is low.</td>
+            <td><strong>P95 Latency &amp; Unit Cost</strong></td>
+            <td>95th percentile response time and $ cost per 1,000 runs</td>
+            <td>Inside SLA &amp; unit-economics ceiling</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>4. The 14-Day &amp; 30-Day Kill / Pivot / Scale Gate</h2>
+      <h3>Hardening Against the 4 Inevitable Production Failures</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Failure Mode</th>
+            <th>Concrete Engineering Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hallucinated Policies / Numbers</strong></td>
+            <td>Force <code>citations: list[str]</code> in the JSON schema and programmatically verify every cited ID exists in retrieved chunks; otherwise return deterministic refusal.</td>
+          </tr>
+          <tr>
+            <td><strong>Prompt Injection / Untrusted Input</strong></td>
+            <td>Separate system instructions from user data, enforce strict output schemas, and keep tools read-only by default (zero unapproved DB writes).</td>
+          </tr>
+          <tr>
+            <td><strong>Runaway Token &amp; Loop Bills</strong></td>
+            <td>Set hard <code>max_tokens</code>, cap tool iterations (&le; 3), cache repeated queries, and enforce per-tenant/daily spend alerts &amp; hard cutoffs.</td>
+          </tr>
+          <tr>
+            <td><strong>Vendor Outage or Model Drift</strong></td>
+            <td>Pin exact model snapshot versions (never float on <code>latest</code>), wrap API calls with timeouts + retries + fallback model or deterministic queue.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Stage 4 (Days 11–14): Controlled Rollout &amp; Telemetry</h2>
+      <p>
+        Never jump straight from staging to 100% autonomous production. Move up this 3-step rollout
+        ladder:
+      </p>
+      <ol>
+        <li>
+          <strong>Step 1 — Shadow Mode (2–3 Days):</strong> Run the AI silently on live traffic while
+          humans still do the work. Compare AI outputs against human decisions to catch real-world
+          drift with zero user risk.
+        </li>
+        <li>
+          <strong>Step 2 — Copilot / Draft-and-Approve (HITL):</strong> Show the AI's structured
+          draft and citations to the human operator, who approves or edits in 5 seconds. Every human
+          edit automatically becomes a labeled edge case for your Golden Eval Set.
+        </li>
+        <li>
+          <strong>Step 3 — Scoped Autonomy:</strong> Auto-execute only low-risk, high-confidence
+          cases (e.g., confidence &ge; threshold and value &lt; $250). Route exceptions and
+          high-value actions to the human queue.
+        </li>
+      </ol>
+      <p>
+        <strong>Minimum Viable Telemetry:</strong> Log <code>trace_id</code>,
+        <code>prompt_version</code>, <code>model_snapshot</code>, <code>retrieved_doc_ids</code>,
+        <code>latency_ms</code>, <code>token_cost_usd</code>, <code>schema_pass</code>, and
+        <code>human_override</code> on every single run.
+      </p>
+
+      <h2>Stage 5 (Day 14 &amp; Day 30): Concrete Go / Pivot / Kill Gate</h2>
       <div class="callout callout-tip">
-        <div class="callout-title">Execution Discipline</div>
+        <div class="callout-title">Decision Gate Criteria</div>
         <ul>
-          <li><strong>Day 14 Check:</strong> Are real users actually using it without being begged? Do golden evals pass &ge; target threshold within unit-cost caps?</li>
-          <li><strong>Day 30 Gate:</strong> <strong>Scale</strong> if measurable ROI is proven; <strong>Simplify/Pivot</strong> if users only want one sub-feature; <strong>Kill fast</strong> if nobody cares—never nurse a zombie POC.</li>
+          <li><strong>SCALE (Green):</strong> Golden evals pass, unit cost is &le; 20% of manual cost, and users adopt the copilot/automated flow without manual nudging.</li>
+          <li><strong>SIMPLIFY / PIVOT (Yellow):</strong> Users ignore 80% of the workflow and only use one piece (e.g., extraction or drafting)—strip everything else and double down on that slice.</li>
+          <li><strong>KILL FAST (Red):</strong> Eval accuracy plateaus below error-cost viability after Tier 2/3 tuning, or humans spend more time fixing AI drafts than doing it manually—shut it down and redeploy effort immediately.</li>
         </ul>
       </div>
     </article>
