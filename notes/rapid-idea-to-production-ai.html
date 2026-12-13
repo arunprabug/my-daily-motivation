@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid Idea &rarr; Production AI Execution</title>
+  <meta name="description" content="Builder-Executor operating playbook for turning ambiguous ideas into fast, maintainable production AI systems without over-engineering." />
+  <meta name="date" content="2026-12-13" />
+  <meta name="tags" content="ai-execution, production-ai, architecture, builder, shipping, evals" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html">&larr; All Notes</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-ghost" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="note-article">
+      <h1>Rapid Idea &rarr; Production AI Execution</h1>
+
+      <p>
+        The Builder-Executor playbook for turning an ambiguous business problem into a live,
+        measurable production AI system fast—without Ivory Tower over-engineering or slow ceremony.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Feasibility</div>
+          <div class="kpi-value">48 Hours</div>
+          <div class="kpi-sub">Validate problem, error cost &amp; data access</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">First Slice</div>
+          <div class="kpi-value">Days 3–5</div>
+          <div class="kpi-sub">Real data end-to-end, no toy demos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Design Rule</div>
+          <div class="kpi-value">Least Power</div>
+          <div class="kpi-sub">Simplest tier that passes golden evals</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Decision Gate</div>
+          <div class="kpi-value">14 / 30 Days</div>
+          <div class="kpi-sub">Scale, simplify, or kill fast</div>
+        </div>
+      </div>
+
+      <pre class="mermaid">
+graph TD
+  A[1. 48-Hour Problem &amp; Economics Check<br/>Metric, false-positive cost, 3 Anti-Goals] --> B[2. Thin Vertical Slice: Days 3–5<br/>Real inputs &rarr; real output, simplest stack]
+  B --> C[3. Golden Evals &amp; Guardrails: Week 1–2<br/>20–50 edge cases, token caps, read-only default]
+  C --> D[4. Capped Production Rollout<br/>One real workflow, full logging &amp; fallback]
+  D --> E[5. 14/30-Day Feedback Gate<br/>Scale, pivot, or kill fast]
+  E --> A
+      </pre>
+
+      <h2>1. Before Code: Problem, Economics &amp; Rule of Least Power</h2>
+      <ul>
+        <li><strong>Single Business Metric:</strong> Name the exact number this build moves (e.g., ticket resolution cost from $11.50 to $1.15, or hours saved per week).</li>
+        <li><strong>Cost of a False Positive:</strong> If a wrong answer costs $5, an 80% accurate model with a quick human check is viable. If it costs $50,000, never let an LLM act autonomously.</li>
+        <li><strong>3 Phase-1 Anti-Goals:</strong> Write down the three things this system will explicitly <em>not</em> do in Phase 1 (e.g., no ERP write-backs, no handwritten scans, no open-ended chat).</li>
+      </ul>
+
+      <h3>Architecture Escalation Ladder (Rule of Least Power)</h3>
+      <p>Start at the simplest tier. Only climb the ladder when golden evals prove the simpler tier cannot hit the target:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>When to Use</th>
+            <th>Speed &amp; Cost Profile</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Deterministic SQL / Regex / Rules</strong></td>
+            <td>Structured data, clear business rules, exact matching</td>
+            <td>Fastest, pennies/month, 100% predictable</td>
+          </tr>
+          <tr>
+            <td><strong>2. Single Prompt + Strict JSON Schema</strong></td>
+            <td>Classification, extraction, summarization, drafting</td>
+            <td>Ships in days; easy to test &amp; cap</td>
+          </tr>
+          <tr>
+            <td><strong>3. Hybrid Search / RAG</strong></td>
+            <td>Needs grounded answers from changing internal docs</td>
+            <td>Moderate complexity; requires chunking &amp; citation checks</td>
+          </tr>
+          <tr>
+            <td><strong>4. Multi-Step Workflow / Agents</strong></td>
+            <td>Only when Tiers 1–3 fail evals on multi-tool reasoning</td>
+            <td>Highest latency, cost &amp; failure surface—avoid unless required</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. The Thin Vertical Slice (Days 3–5)</h2>
+      <ul>
+        <li><strong>Real Data From Day 1:</strong> Skip synthetic toy examples. Pull 20–50 messy, real production records immediately so edge cases surface early.</li>
+        <li><strong>Ugly UI or CLI/API First:</strong> Prove the core input &rarr; transformation &rarr; output loop before polishing frontend chrome or building dashboards.</li>
+        <li><strong>3 AM Maintainability Rule:</strong> Build with the stack your team can confidently debug at 3:00 AM—avoid premature microservices, custom fine-tuning, or esoteric frameworks.</li>
+      </ul>
+
+      <h2>3. The 5 Production Non-Negotiables (Without Bloat)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Non-Negotiable</th>
+            <th>Minimum Viable Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Golden Eval Set</strong></td>
+            <td>20–50 real test cases (normal + ugly edge cases) run automatically before every prompt or code change.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Hard Cost &amp; Latency Caps</strong></td>
+            <td>Max tokens per request, daily/monthly spend ceilings, response caching, and timeout circuit-breakers.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Blast-Radius Containment</strong></td>
+            <td>Read-only permissions by default; draft-and-approve or human sign-off for any state-changing or financial action.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Observability</strong></td>
+            <td>Log every input, output, latency, token cost, and user override so failures are traceable in seconds.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Graceful Fallback</strong></td>
+            <td>Explicitly say <em>"I don't have verified data for this"</em> or route to deterministic/human fallback when confidence is low.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. The 14-Day &amp; 30-Day Kill / Pivot / Scale Gate</h2>
+      <div class="callout callout-tip">
+        <div class="callout-title">Execution Discipline</div>
+        <ul>
+          <li><strong>Day 14 Check:</strong> Are real users actually using it without being begged? Do golden evals pass &ge; target threshold within unit-cost caps?</li>
+          <li><strong>Day 30 Gate:</strong> <strong>Scale</strong> if measurable ROI is proven; <strong>Simplify/Pivot</strong> if users only want one sub-feature; <strong>Kill fast</strong> if nobody cares—never nurse a zombie POC.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -73,6 +73,35 @@
     "path": "notes/inner-strength-effort-and-willpower.html"
   },
   {
+    "title": "Leading From the Front: Presentations, Booths, Whiteboards & Hiring Specialists",
+    "description": "Front-line leadership playbook for Builder-Executors: BLUF presentations, live whiteboarding, booth qualification, and hiring/inspiring specialists better than you at sales, marketing, and formal PM.",
+    "date": "2026-12-13",
+    "tags": [
+      "leadership",
+      "presentations",
+      "whiteboard",
+      "booth",
+      "hiring",
+      "delegation",
+      "high-agency"
+    ],
+    "path": "notes/leading-from-the-front.html"
+  },
+  {
+    "title": "Rapid Idea &rarr; Production AI Execution",
+    "description": "Builder-Executor operating playbook for turning ambiguous ideas into fast, maintainable production AI systems without over-engineering.",
+    "date": "2026-12-13",
+    "tags": [
+      "ai-execution",
+      "production-ai",
+      "architecture",
+      "builder",
+      "shipping",
+      "evals"
+    ],
+    "path": "notes/rapid-idea-to-production-ai.html"
+  },
+  {
     "title": "Welcome & Visual Formatting Guide",
     "description": "How your HTML notes work with mobile-friendly typography, horizontal scrolling, tables, infographics, and Mermaid diagrams.",
     "date": "2026-12-13",
